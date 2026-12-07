@@ -1,0 +1,47 @@
+[project]
+name = "pqc-ready"
+version = "0.1.0"
+description = "Post-quantum cryptography (PQC) readiness scanner for AWS accounts, OUs and organizations"
+readme = "README.md"
+authors = [{ name = "pqc-ready contributors" }]
+requires-python = ">=3.12"
+license = "MIT-0"
+keywords = ["aws", "post-quantum", "pqc", "ml-kem", "tls", "security", "organizations"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+]
+dependencies = [
+    "boto3[crt]>=1.44.19",
+    "cryptography>=51.0.1",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+pqc-ready = "pqc_ready:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+docs = [
+    "playwright>=1.65.3",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501", "E741", "B008", "UP007", "UP045", "SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
